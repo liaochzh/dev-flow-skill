@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 027e643a0edcb90370a421df079d2d79614b6360)
 ---
 name: dev-flow
 description: 开发流水线编排。需要一条命令走完「需求→方案→实现→审查→真机验证→提交」或「bug 定位→修复→回归→提交」时使用；负责阶段推进、两处闸门、状态文件与断点续跑。不用于单点小改（直接用 build）、不用于方案评审、不用于代码审查。
