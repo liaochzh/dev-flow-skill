@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 027e643a0edcb90370a421df079d2d79614b6360)
 ---
 name: dev-flow
 description: 开发流水线编排。需要一条命令走完「需求→方案→实现→审查→真机验证→提交」或「bug 定位→修复→回归→提交」时使用；负责阶段推进、两处闸门、状态文件与断点续跑。不用于单点小改（直接用 build）、不用于方案评审、不用于代码审查。
@@ -122,9 +123,19 @@ report: <plan-review 报告相对路径，规划阶段回写>
 
 闸门 A 展示前跑一次结构化决策模型，作**辅助判据**，不替代报告结论档与用户裁决（cwd = 项目根）：
 
+按平台取一条执行（**不要两条都跑**），命令须与本机 flow 档 shell allow 登记的条目**逐字一致**（含大小写；绝对路径不展开 `~`，matcher 区分大小写）：
+
 ```sh
+# POSIX（mac / Linux，bash 在 PATH）
 bash /Users/lcr/.config/opencode/scripts/gate-a-decision.sh
 ```
+
+```powershell
+# Windows（PowerShell，无 bash；.cmd 内部以 Git Bash 绝对路径调 .sh）
+C:/Users/AA/.config/opencode/scripts/gate-a-decision.cmd
+```
+
+> 换机器时以该机白名单的实际形态为准，不要硬编码他机路径；调用失败或解释器缺失 ⇒ 走下方 fallback 分支，不阻断流程。
 
 **无参数**：脚本从 `docs/flow/*.md` 取 `stage: gate-a` 的最新状态文件，读其 `report:` 行；报告须为 `docs/plan/*.review*.md`。出站地址与 token 来源固化在脚本内，不经命令行。读 `triage`：
 
